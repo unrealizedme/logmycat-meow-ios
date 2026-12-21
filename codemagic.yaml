@@ -69,9 +69,9 @@ workflows:
           xcode-project use-profiles --project "$XCODE_PROJECT"
       - name: Increment build number automatically
         script: |
-          cd ios/App
-          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
-          agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
+          NEXT_BUILD="${PROJECT_BUILD_NUMBER:-${BUILD_NUMBER:-1}}"
+          echo "Setting CURRENT_PROJECT_VERSION to $NEXT_BUILD"
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = ${NEXT_BUILD};/g" ios/App/App.xcodeproj/project.pbxproj
       - name: Build signed IPA for App Store / TestFlight
         script: |
           xcode-project build-ipa \
