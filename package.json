@@ -1,0 +1,26 @@
+{
+  "name": "logmycat-meow-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LogMyCat-meow! — Hong Kong Multi-Cat Wellness, Medical Records & Academy iOS App (Capacitor 8 + Xcode Cloud + StoreKit 2)",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/tailwind.input.css -o ./www/assets/tailwind.css --minify",
+    "build:html": "node ./scripts/build-web.mjs",
+    "build": "npm run build:html && npm run build:css",
+    "sync:ios": "npm run build && npx cap sync ios",
+    "verify": "node ./scripts/verify-dist.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "cat-slot-store": "file:./plugins/cat-slot-store"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "tailwindcss": "^3.4.17"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "cat-slot-store",
+  "version": "1.0.0",
+  "description": "Apple StoreKit 2 Non-Consumable IAP plugin for LogMyCat-meow! extra cat slots (slots 2-8, US$4.99 one-off each).",
+  "keywords": ["capacitor", "plugin", "native", "storekit2"],
+  "peerDependencies": {
+    "@capacitor/core": ">=8.0.0"
+  },
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    }
+  }
+}

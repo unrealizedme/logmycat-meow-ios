@@ -1,0 +1,100 @@
+{
+  "identifier" : "A1B2C3D4-E5F6-47A8-9B0C-1D2E3F4A5B6C",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "slot0002",
+      "localizations" : [
+        { "description" : "一次性解鎖第 2 隻貓咪名額（永久有效、無月費）", "displayName" : "解鎖第 2 隻貓咪名額", "locale" : "zh_HK" },
+        { "description" : "One-time unlock for your 2nd cat profile (no subscription).", "displayName" : "Unlock 2nd Cat Slot", "locale" : "en_US" }
+      ],
+      "productID" : "logmycat_extra_cat_slot_2",
+      "referenceName" : "Extra Cat Slot 2",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "slot0003",
+      "localizations" : [
+        { "description" : "一次性解鎖第 3 隻貓咪名額（永久有效、無月費）", "displayName" : "解鎖第 3 隻貓咪名額", "locale" : "zh_HK" },
+        { "description" : "One-time unlock for your 3rd cat profile (no subscription).", "displayName" : "Unlock 3rd Cat Slot", "locale" : "en_US" }
+      ],
+      "productID" : "logmycat_extra_cat_slot_3",
+      "referenceName" : "Extra Cat Slot 3",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "slot0004",
+      "localizations" : [
+        { "description" : "一次性解鎖第 4 隻貓咪名額（永久有效、無月費）", "displayName" : "解鎖第 4 隻貓咪名額", "locale" : "zh_HK" },
+        { "description" : "One-time unlock for your 4th cat profile (no subscription).", "displayName" : "Unlock 4th Cat Slot", "locale" : "en_US" }
+      ],
+      "productID" : "logmycat_extra_cat_slot_4",
+      "referenceName" : "Extra Cat Slot 4",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "slot0005",
+      "localizations" : [
+        { "description" : "一次性解鎖第 5 隻貓咪名額（永久有效、無月費）", "displayName" : "解鎖第 5 隻貓咪名額", "locale" : "zh_HK" },
+        { "description" : "One-time unlock for your 5th cat profile (no subscription).", "displayName" : "Unlock 5th Cat Slot", "locale" : "en_US" }
+      ],
+      "productID" : "logmycat_extra_cat_slot_5",
+      "referenceName" : "Extra Cat Slot 5",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "slot0006",
+      "localizations" : [
+        { "description" : "一次性解鎖第 6 隻貓咪名額（永久有效、無月費）", "displayName" : "解鎖第 6 隻貓咪名額", "locale" : "zh_HK" },
+        { "description" : "One-time unlock for your 6th cat profile (no subscription).", "displayName" : "Unlock 6th Cat Slot", "locale" : "en_US" }
+      ],
+      "productID" : "logmycat_extra_cat_slot_6",
+      "referenceName" : "Extra Cat Slot 6",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "slot0007",
+      "localizations" : [
+        { "description" : "一次性解鎖第 7 隻貓咪名額（永久有效、無月費）", "displayName" : "解鎖第 7 隻貓咪名額", "locale" : "zh_HK" },
+        { "description" : "One-time unlock for your 7th cat profile (no subscription).", "displayName" : "Unlock 7th Cat Slot", "locale" : "en_US" }
+      ],
+      "productID" : "logmycat_extra_cat_slot_7",
+      "referenceName" : "Extra Cat Slot 7",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "slot0008",
+      "localizations" : [
+        { "description" : "一次性解鎖第 8 隻貓咪名額（永久有效、無月費）", "displayName" : "解鎖第 8 隻貓咪名額", "locale" : "zh_HK" },
+        { "description" : "One-time unlock for your 8th cat profile (no subscription).", "displayName" : "Unlock 8th Cat Slot", "locale" : "en_US" }
+      ],
+      "productID" : "logmycat_extra_cat_slot_8",
+      "referenceName" : "Extra Cat Slot 8",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "zh_HK",
+    "_storefront" : "HKG"
+  },
+  "subscriptionGroups" : [],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,92 @@
+# Codemagic CI/CD for LogMyCat-meow! (Zero local Xcode needed on Mac!)
+# Personal free plan includes 250 free macOS M2 build minutes/month.
+workflows:
+  ios-appstore-release:
+    name: LogMyCat-meow! iOS App Store / TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: logmycat_asc_key
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.logmycat.meow
+      vars:
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+        BUNDLE_ID: "com.logmycat.meow"
+      node: 22.14.0
+      xcode: latest
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          npm ci
+      - name: Build offline web bundle and Tailwind CSS
+        script: |
+          npm run build
+          npm run verify
+      - name: Sync Capacitor iOS (Swift Package Manager)
+        script: |
+          npx cap sync ios
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles --project "$XCODE_PROJECT"
+      - name: Increment build number automatically
+        script: |
+          cd ios/App
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
+      - name: Build signed IPA for App Store / TestFlight
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      email:
+        recipients:
+          - unrealized.me@gmail.com
+        notify:
+          success: true
+          failure: true
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
+
+  ios-free-dry-run:
+    name: LogMyCat-meow! Free Test Build (No Apple Developer Account Needed Yet)
+    max_build_duration: 40
+    instance_type: mac_mini_m2
+    environment:
+      node: 22.14.0
+      xcode: latest
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          npm ci
+      - name: Build offline web bundle and verify
+        script: |
+          npm run build
+          npm run verify
+      - name: Sync Capacitor iOS (Swift Package Manager)
+        script: |
+          npx cap sync ios
+      - name: Verify Xcode 26+ cloud compilation (Simulator build, zero Apple fee)
+        script: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -sdk iphonesimulator \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+    publishing:
+      email:
+        recipients:
+          - unrealized.me@gmail.com
+        notify:
+          success: true
+          failure: true
